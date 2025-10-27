@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio | Evelyn Barbosa</title>
+  <style>
+    
+    body { 
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', 'Arial', sans-serif;
+  background-color: #111;
+  color: #f2f2f2;
+}
+
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(26, 26, 26, 0.75); 
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  backdrop-filter: blur(10px); 
+}
+
+
+.barra-logo img {
+  height: 45px;
+  width: auto;
+}
+
+
+.barra-nombre {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #0BD7E6;
+  flex: 1;
+}
+
+
+.barra-nav {
+  display: flex;
+  gap: 25px;
+}
+
+
+.barra-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+
+.barra-nav a::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #560BE6;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  transform: scale(0.8);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.barra-nav a:hover::before {
+  opacity: 0.9;
+  transform: scale(1);
+  filter: blur(2px);
+}
+
+.barra-nav a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+
+   
+    .seccion-bienvenida {
+  position: relative;
+  display: flex;
+  align-items: center;          
+  justify-content: flex-start;  
+  width: 100%;
+  height: 80vh;
+  overflow: hidden;
+  padding-left: 6%;
+  box-sizing: border-box;
+}
+
+.seccion-bienvenida img {
+  position: absolute;
+  inset: 0;                      
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.7);       
+}
+
+.texto-bienvenida {
+  position: relative;           
+  z-index: 1;                    
+  max-width: 600px;
+  text-align: left;
+  color: white;
+  font-size: 2rem;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  padding: 18px 22px;
+  border-radius: 8px;
+}
+
+
+   
+    .sobre-mi {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      padding: 60px 10%;
+      flex-wrap: wrap;
+      background-color: #111;
+    }
+
+    .foto-sobre-mi {
+      flex: 1;
+      max-width: 350px;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+
+    .foto-sobre-mi img {
+      width: 100%;
+      border-radius: 8px;
+     
+    }
+
+    .foto-sobre-mi h2 {
+      background-color:#560BE6;
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 20px;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .info-sobre-mi {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bloque {
+      background-color:#560BE6;
+      color: #111;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .bloque h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: black;
+    }
+
+    .bloque p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .sobre-mi {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .foto-sobre-mi, .info-sobre-mi {
+        max-width: 100%;
+      }
+
+      .barra-superior {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .barra-nav {
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  
+  <div class="barra-superior">
+    <div class="barra-logo">
+      <img src="logoeve.svg" alt="Logo"> 
+    </div>
+
+    <div class="barra-nombre">Evelyn Barbosa</div>
+
+    <div class="barra-nav">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </div>
+
+  
+  <div class="seccion-bienvenida" id="inicio">
+    <img src="bannerweb.svg" alt="Imagen de bienvenida">
+    <div class="texto-bienvenida">
+      <h1>¡Bienvenido a mi portafolio!</h1>
+      <h3>Productora multimedia.</h3>
+      <p>Diseño gráfico, audiovisual, página web, animación y fotografía.</p>
+    </div>
+  </div>
+
+
+  <div class="sobre-mi" id="sobremi">
+    <div class="foto-sobre-mi">
+      <img src="fotoporta.png" alt="Foto personal">
+      <h2>Eve.</h2>
+    </div>
+
+    <div class="info-sobre-mi">
+      <div class="bloque">
+        <h3>Qué tal!</h3>
+        <p>Soy <strong>Evelyn</strong>, productora multimedia con enfoque en la elaboración audiovisual, programación y desarrollo web. <br>Realizo piezas para redes sociales, flyers, logos, branding, animación, fotografía y otras habilidades de gestión como narrativa y guionismo. <br>
+          En mi portafolio podrás encontrar algunos de mis proyectos.</p>
+      </div>
+
+      <div class="bloque">
+        <h3>Educación y cursos</h3>
+        <p><strong>2023:</strong> Bachiller.<br>
+        <strong>2023 - SENA:</strong> Técnico en asistencia administrativa. <br>
+        <strong>2023 - SENA:</strong> Curso especial en fundamentos del sistema de gestión de seguridad y salud en el trabajo.<br>
+        <strong>2024 - SENA:</strong> Tecnólogo en Producción de Multimedia.<br>
+        <strong>2025 - SENA:</strong> Curso especial en producción de modelado 3D en Autodesk Maya Básico.<br>
+        </p>
+      </div>
+
+      <div class="bloque">
+        <h3>Habilidades</h3>
+        <p>Trabajo en equipo.<br>
+        Creatividad. <br> Liderazgo. <br> Resolución de problemas.
+  
+        </p>
+      </div>
+
+      <div class="bloque">
+        <h3>Herramientas</h3>
+        <p> PhotoShop<br>
+          PremierePro. <br> Illustrator. <br> Animate. <br> After Effects. <br>
+          Adobe Character. <br> VisualStudioCode <br> Maya 3D <br> Canva 
+
+        </p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+

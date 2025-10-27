@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', 'Arial', sans-serif;
+      background-color: #111;
+      color: #f2f2f2;
+}
+
+    .barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(26, 26, 26, 0.75); 
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  backdrop-filter: blur(10px); 
+}
+
+
+.barra-logo img {
+  height: 45px;
+  width: auto;
+}
+
+
+.barra-nombre {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #0BD7E6;
+  flex: 1;
+}
+
+
+.barra-nav {
+  display: flex;
+  gap: 25px;
+}
+
+
+.barra-nav a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+
+.barra-nav a::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: #560BE6;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  transform: scale(0.8);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.barra-nav a:hover::before {
+  opacity: 0.9;
+  transform: scale(1);
+  filter: blur(2px);
+}
+
+.barra-nav a:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+
+    .seccion-portafolio {
+  background-color: #1c242a;
+  color: white;
+  padding: 80px 10%;
+}
+
+.titulo-portafolio {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #560BE6;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  text-align: left;
+}
+
+.bloque-portafolio {
+  margin-bottom: 100px;
+}
+
+
+.contenedor-proyecto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+
+.video-proyecto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.video-container {
+  position: relative;
+  width: 90%;          
+  max-width: 1400px;   
+  padding-bottom: 56.25%; 
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px; 
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3); 
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+.imagen-proyecto {
+  flex: 1 1 65%; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imagen-proyecto img {
+  width: 100%;
+  height: auto;               
+  max-height: 500px;          
+  object-fit: contain;        
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+
+
+.credito-video {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: left;
+  font-style: italic;
+}
+.texto-proyecto {
+  flex: 1 1 30%; 
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  backdrop-filter: blur(6px);
+}
+
+.texto-proyecto h3 {
+  font-size: 1.6rem;
+  color: #0BD7E6;
+  margin-bottom: 10px;
+}
+
+.texto-proyecto p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.credito-imágenes {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: left;
+  font-style: italic;
+}
+
+
+@media (max-width: 900px) {
+  .contenedor-proyecto {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .video-proyecto,
+  .imagen-proyecto,
+  .texto-proyecto {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .video-proyecto video,
+  .imagen-proyecto img {
+    max-height: 320px;
+  }
+}
+
+
+    </style>
+
+</head>
+<body>
+    
+  <div class="barra-superior">
+    <div class="barra-logo">
+      <img src="logoeve.svg" alt="Logo"> 
+    </div>
+
+    <div class="barra-nombre">Evelyn Barbosa</div>
+
+    <div class="barra-nav">
+      <a href="index.html">Inicio</a>
+      <a href="portafolio.html">Portafolio</a>
+      <a href="contacto.html">Contacto</a>
+    </div>
+  </div>
+
+
+<div class="seccion-portafolio" id="portafolio">
+
+ 
+  <div class="bloque-portafolio">
+    <h2 class="titulo-portafolio">Audiovisual</h2>
+
+    <div class="contenedor-proyecto">
+      <div class="video-proyecto">
+        <div class="video-container">
+        <iframe 
+          src="https://www.youtube.com/embed/7J5iumeZBf8" 
+          title="FILMINUTO - Donde muere el amor"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+
+        <p class="credito-video"><strong>Editado por :</strong> Evelyn Barbosa.</p>
+      </div>
+
+
+      <div class="texto-proyecto">
+        <h3>FILMINUTO - Donde muere el amor.</h3>
+        <p>
+         Un joven llamado Johan se encuentra en la cafetería con su 
+        novia Karen quien le confiesa que le ha sido infiel y que
+        ya no lo ama. ¿A qué extremo se podrá llegar ante la ansiedad y la tristeza?  <br>
+          
+        El objetivo del corto es representar la ansiedad
+        y la ira del personaje , demostrando la fuerza de los sentimientos
+        al punto en el que el amor se transforma en obsesión. <br>
+
+          
+        Este filminuto es un proyecto académico realizado con 
+        algunos compañeros. Me desempeñé como técnico de iluminación y Directora de Arte,
+        realizando la propuesta del diseño visual para el corto, tanto como 
+        lo es la colorimetría, el vestuario, la puesta en escena (locaciones y escenografía).
+
+        </p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="bloque-portafolio">
+    <h2 class="titulo-portafolio">Fotografías</h2>
+
+    <div class="contenedor-proyecto">
+      <div class="imagen-proyecto">
+        <img src="DSC0009.JPG" alt="Proyecto fotográfico">
+        <img src="DSC0010.JPG" alt="Proyecto fotográfico">
+      </div>
+
+      <div class="texto-proyecto">
+        <h3>Escenario inspirado en la película <strong>"La ciencia del sueño"</strong> </h3>
+        <p>
+          En la película el protagonista confunde constantemente sus sueños con la realidad, 
+          viviendo escenas muy surrealistas, hay mundos hechos con materiales artesanales: 
+          mares de papel, nubes de algodón, maquetas, cartón, y animación stop motion. <br>
+          La película usa muchos efectos prácticos para mostrar cómo el personaje “entra en su cabeza”, 
+          y se ve como si el interior de su mente fuera un estudio de televisión. <br>
+
+          A partir de la película realicé este escenario para fotografiarlo.
+        </p>
+      </div>
+
+<div class="imagen-proyecto">
+        <img src="IMG_8225 (2).JPG" alt="Proyecto fotográfico">
+        <img src="iMG_9590.JPG" alt="Proyecto fotográfico"> <br>
+        <p class="credito-imágenes">Fotos realizadas como práctica de Planos.</p>
+      </div>
+
+       <div class="texto-proyecto">
+        <h3>Inestabilidad circular </h3>
+        <p>
+          El objetivo de estas fotos del aro de baloncesto es mostrar el momento 
+          de tensión antes de lanzar el balón. Quise demostrar la vista de los jugadores,
+           reflejar la inestabilidad,  
+          el miedo y la concentración que sienten al tener que encestar, en dónde el aro
+           se convierte en el centro de toda la atención.
+      </div>
+
+      <div class="imagen-proyecto">
+        <img src="img_8250.png" alt="Proyecto fotográfico">
+        <img src="IMG_8251 (2).JPG" alt="Proyecto fotográfico"> <br>
+      </div>
+
+      <div class="bloque-portafolio">
+    <h2 class="titulo-portafolio">Diseño</h2>
+
+    <div class="contenedor-proyecto">
+      <div class="imagen-proyecto">
+        <img src="estatuadelalibertad.png" alt="Proyecto fotográfico">
+        <img src="punk.jpeg" alt="Proyecto fotográfico">
+      </div>
+    </div>
+   </div>
+
+
+      <div class="bloque-portafolio">
+    <h2 class="titulo-portafolio">Animación.</h2>
+
+    <div class="contenedor-proyecto">
+      <div class="video-proyecto">
+  <video src="OverlapingEvelynBarbosa.mp4" autoplay loop muted playsinline></video>
+</div>
+
+<div class="texto-proyecto">
+        <h3>Animación cuadro a cuadro. </h3>
+        <p>
+        Realicé esta animación cuadro a cuadro, dibujando en tableta gráfica todos los elementos.
+</div>
+
+
+    </div>
+  </div>
+
+  <div class="bloque-portafolio">
+    <h2 class="titulo-portafolio">Diseño Web</h2>
+
+    <div class="contenedor-proyecto">
+      <div class="imagen-proyecto">
+        <img src="d1.png" alt="Proyecto fotográfico">
+        <img src="d2.png" alt="Proyecto fotográfico">
+        <img src="d3.png" alt="Proyecto fotográfico">
+        <img src="d4.png" alt="Proyecto fotográfico">
+      </div>
+
+      <div class="texto-proyecto">
+        <h3>Propuesta Visual para la página web de Dodge. </h3>
+
+      </div>
+
+
+      <div class="contenedor-proyecto">
+      <div class="imagen-proyecto">
+        <img src="lol.jpeg" alt="Proyecto fotográfico">
+        <img src="vanglory.jpeg" alt="Proyecto fotográfico">
+      </div>
+
+      <div class="texto-proyecto">
+        <h3>Frontend</h3>
+        <p>Se realizó el frontend en Photoshop e Illustrator de las páginas web de league of legends y Van Glory como parte de un proyecto.</p>
+        
+      </div>
+
+    
+  </div>
+
+
+</body>
+</html>
